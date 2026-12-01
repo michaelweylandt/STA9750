@@ -60,7 +60,7 @@ In `R`, FP is principally associated with `list`s
 
 Often, we want to do the _same thing_ to several different items: 
 
-- E.g., on MP#04, download Olympic results _for each year_
+- E.g., on MP#04, download election results _for each state_
 
 . . . 
 
@@ -204,7 +204,7 @@ file processing or downloading
 ```{r}
 library(jsonlite); library(glue)
 map(1:5, 
-    \(n) as_tibble(fromJSON(glue("https://official-joke-api.appspot.com/jokes/{n}")))) |>
+    \(n) as_tibble(fromJSON(glue("https://pokeapi.co/api/v2/pokemon-species/{n}"))[1:9])) |>
     list_rbind()
 ```
 
@@ -219,8 +219,9 @@ Cleaner than one big function:
 
 ```{r}
 1:5 |>
-    map(\(n) glue("https://official-joke-api.appspot.com/jokes/{n}")) |>
+    map(\(n) glue("https://pokeapi.co/api/v2/pokemon-species/{n}")) |>
     map(fromJSON) |>
+    map(\(x) x[1:9]) |>
     map(as_tibble) |>
     list_rbind()
 ```
@@ -503,4 +504,4 @@ Use it when helpful:
 - Applying the same analysis many times `map`
 - Recursively combining ($n$-way inner join)
 - Error handling
-- List-structured data (HTML -> more next week!)
+- Applying statistical models to complex data (more next week)
